@@ -1,0 +1,11 @@
+{
+  "name": "solaimxy-plugins",
+  "owner": { "name": "SOLAIMXY" },
+  "plugins": [
+    {
+      "name": "5ddm",
+      "source": "./5ddm",
+      "description": "Five-Dimensional Dynamic Decision Model: 17 skills (ten institutions I1-I10, orchestrator, verification gate, dual P4/P5 memory, assessment), always-on memory hooks and an MCP server."
+    }
+  ]
+}
