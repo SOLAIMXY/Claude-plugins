@@ -1,7 +1,7 @@
 {
   "name": "5ddm",
-  "version": "1.1.0",
-  "description": "Five-Dimensional Dynamic Decision Model (5DDM): 17 skills (ten institutions, orchestrator, verification gate, dual memory, assessment), always-on memory hooks and an MCP server.",
+  "version": "1.2.0",
+  "description": "Five-Dimensional Dynamic Decision Model (5DDM): 22 skills (ten institutions, orchestrator, council, learning, ideas, curiosity, calibration, gate, memory, assessment), 5 sub-agents, 3 commands, always-on memory hooks and an MCP server.",
   "author": { "name": "SOLAIMXY" },
   "license": "MIT",
   "keywords": ["5ddm", "decision-making", "cognitive-architecture", "reflection", "learning-loop", "skills"]

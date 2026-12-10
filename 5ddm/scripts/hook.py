@@ -13,7 +13,7 @@ import store  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = f"python3 {os.path.join(ROOT, 'scripts', 'store.py')}"
-CLOSE_MARKERS = ("ddm_close_task", "store.py close", "store.py\" close", "store.py add-p5")
+CLOSE_MARKERS = ("ddm_close_task", "store.py close", "store.py\" close", "store.py add-p5", "ddm_p5_add")
 MIN_TOOLS_FOR_CLOSE = 4
 
 
@@ -35,7 +35,11 @@ def session_start(_data):
         f"fallback CLI: {CLI} <close|add-p4|add-p5|search|weights>.\n"
         "REQUIRED: after any task with real work (4+ tool calls or code/files changed), call ddm_close_task "
         "(one line summary; add rule+evidence when something was learned). Lessons are hypothesis until tested.\n"
-        f"Top P5 rules to apply when scope matches:\n{rules}"))
+        f"Open questions: {st['open_questions']}; open predictions: {st['predictions_open']}; ideas saved: {st['ideas']}.\n"
+        + ("REFLECTION DUE: run ddm_reflect (command /5ddm:reflect) at a calm moment, analyse the themes, "
+           "then save/test rules.\n" if store.reflection_due() else "")
+        + "Learning loop: after applying a P5 rule, report ddm_rule_feedback success/failure so rules promote or retire.\n"
+        + f"Top P5 rules to apply when scope matches:\n{rules}"))
 
 
 def user_prompt(data):

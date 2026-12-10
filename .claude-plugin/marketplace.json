@@ -5,7 +5,7 @@
     {
       "name": "5ddm",
       "source": "./5ddm",
-      "description": "Five-Dimensional Dynamic Decision Model: 17 skills (ten institutions I1-I10, orchestrator, verification gate, dual P4/P5 memory, assessment), always-on memory hooks and an MCP server."
+      "description": "Five-Dimensional Dynamic Decision Model: 22 skills, 5 sub-agents, 3 commands, always-on memory hooks and an MCP server. Ten institutions I1-I10, council debate, learning engine, idea forge."
     }
   ]
 }
