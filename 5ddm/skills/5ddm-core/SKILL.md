@@ -28,6 +28,13 @@ This skill coordinates tools the host exposes; it cannot intercept or control ot
 ## Context switcher
 Use `dynamic-weighting` presets: technical, philosophical/writing, crisis/high-stakes, general. Re-evaluate on each change (I10).
 
+## Extended abilities
+- `sub-agent-council` - split a *full* task into observer / analyst / skeptic / creator / builder sub-agents that work independently, debate through the lead agent, then build and get attacked (commands: `/5ddm:council`).
+- `learning-engine` - rules are applied, scored with `ddm_rule_feedback`, promoted or retired automatically; periodic reflection with `ddm_reflect` (`/5ddm:reflect`).
+- `idea-forge` - diverge, cross-pollinate, converge, test cheaply, store ideas (`/5ddm:forge`).
+- `curiosity-engine` - knowledge gaps become tracked open questions.
+- `metacognition-calibration` - predictions with confidence, Brier calibration, self-monitoring.
+
 ## Other skills
 `five-pillars-analysis` (analyse a person/decision), `dynamic-weighting` (α/β state + domain presets), `memory-to-experience` (dual P4/P5 store), `axis-realignment` (recovery plan), `fpda-assessment` (25-scenario questionnaire), `self-critique-gate`.
 
@@ -37,7 +44,7 @@ Use `dynamic-weighting` presets: technical, philosophical/writing, crisis/high-s
 - Estimates carry confidence labels; no false precision.
 - Reply in the user's language; keep symbols (P1, I5, w3) as-is.
 - **Memory is always on.** Start every non-trivial task with `ddm_memory_search`; end every task with real work using `ddm_close_task`. If MCP tools are missing use the CLI `store.py` (path is in the session context). If neither works, say so and write the entry to `.5ddm/` in the project.
-- Be honest about learning: only stored, tested lessons count.
+- Be honest about learning: only stored, tested lessons count. 5DDM is a functional analogue of human cognition (observe, doubt, analyse, test, learn, adapt); never claim consciousness or feelings, and never claim the model itself changed.
 
 ## Final response format
 Outcome; evidence basis; checks actually run; unresolved risks; lesson stored (if any); next action. Concise unless depth is requested.

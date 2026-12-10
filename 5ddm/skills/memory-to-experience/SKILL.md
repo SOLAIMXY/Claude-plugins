@@ -40,7 +40,8 @@ It is a conceptual operator: use it as a checklist, not as arithmetic.
 One JSON store at `~/.5ddm/memory.json` (override with `DDM_HOME`), shared by hooks, MCP server and CLI.
 - **P4** raw log: `ddm_p4_add` (I2). Unverified facts, capped at 500.
 - **P5** rules: `ddm_p5_add` / `ddm_close_task` (I9). Evidence required, capped at 300, duplicates merge and bump `hits`.
-- Lifecycle: hypothesis -> tested -> confirmed; re-adding the same rule with a new status upgrades it.
+- Lifecycle: hypothesis -> tested -> confirmed, or retired. `ddm_rule_feedback` (success/failure) drives it automatically: tested after 2+ wins, confirmed after 4+ wins with <=20% failures, retired after 2+ failures exceeding wins. Retired rules stop being loaded.
+- Also stored: ideas (`ddm_idea_add`), open questions (`ddm_question_add`), predictions (`ddm_predict`); `ddm_reflect` mines them.
 - Loaded automatically at session start and per prompt by the plugin hooks; secrets are redacted on write.
 - Fallback without MCP: `python3 <plugin>/scripts/store.py close "summary" --rule "..." --evidence "..."`.
 - Facts about the *user* (not the work) go to the host's personal memory tools if present, only when the user stated them.

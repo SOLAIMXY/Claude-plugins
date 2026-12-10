@@ -50,7 +50,7 @@ class T(unittest.TestCase):
         r = run([os.path.join(ROOT, "server", "mcp_server.py")], self.env, "\n".join(map(json.dumps, msgs)) + "\n")
         out = [json.loads(x) for x in r.stdout.splitlines()]
         self.assertEqual([o["id"] for o in out], [1, 2, 3])
-        self.assertEqual(len(out[1]["result"]["tools"]), 6)
+        self.assertEqual(len(out[1]["result"]["tools"]), 15)
         self.assertEqual(self.cli("stats")["P5"], 1)
 
     def test_hooks(self):
@@ -66,6 +66,47 @@ class T(unittest.TestCase):
         with open(tr, "a") as f:
             f.write('{"name":"ddm_close_task"}\n')
         self.assertEqual(run([h, "stop"], self.env, json.dumps({"transcript_path": tr})).stdout, "")
+
+    def test_feedback_promotes_and_retires(self):
+        self.cli("add-p5", "Run the linter first", "--evidence", "lint caught bug")
+        self.cli("feedback", "run the linter first", "success")
+        r = self.cli("feedback", "linter", "success")
+        self.assertEqual(r["status"], "tested")
+        for _ in range(2):
+            r = self.cli("feedback", "linter", "success")
+        self.assertEqual(r["status"], "confirmed")
+        self.cli("add-p5", "Skip all tests", "--evidence", "felt fast")
+        self.cli("feedback", "skip all tests", "failure")
+        r = self.cli("feedback", "skip all tests", "failure")
+        self.assertEqual(r["status"], "retired")
+        out = run([os.path.join(ROOT, "scripts", "hook.py"), "session_start"], self.env, "{}").stdout
+        self.assertNotIn("Skip all tests", out)
+
+    def test_reflect_ideas_questions_calibration(self):
+        for i in range(4):
+            self.cli("add-p4", f"deploy pipeline failed on step {i}")
+        r = self.cli("reflect")
+        self.assertTrue(any(t["term"] == "deploy" for t in r["recurring_themes"]))
+        self.cli("idea-add", "cache layer", "--kind", "experiment")
+        self.assertEqual(len(self.cli("ideas", "cache")), 1)
+        q = self.cli("ask", "why is build slow")
+        self.assertEqual(self.cli("answer", str(q["id"]), "cold cache")["answer"], "cold cache")
+        a = self.cli("predict", "tests pass", "0.9")
+        b = self.cli("predict", "deploy ok", "0.8")
+        self.cli("resolve", str(a["id"]), "true")
+        self.cli("resolve", str(b["id"]), "false")
+        cal = self.cli("calibration")
+        self.assertEqual(cal["resolved"], 2)
+        self.assertAlmostEqual(cal["brier"], round((0.01 + 0.64) / 2, 3), places=3)
+
+    def test_reflection_due_flag(self):
+        for i in range(16):
+            self.cli("add-p4", f"entry {i}")
+        out = run([os.path.join(ROOT, "scripts", "hook.py"), "session_start"], self.env, "{}").stdout
+        self.assertIn("REFLECTION DUE", out)
+        self.cli("reflect")
+        out = run([os.path.join(ROOT, "scripts", "hook.py"), "session_start"], self.env, "{}").stdout
+        self.assertNotIn("REFLECTION DUE", out)
 
 
 if __name__ == "__main__":
