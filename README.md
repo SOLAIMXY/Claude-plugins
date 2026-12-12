@@ -1,42 +1,52 @@
-# 5DDM Cognitive OS
+# 5DDM for Claude Code
 
-A model-agnostic cognitive orchestration layer inspired by Solaim Benhamou's *The Five-Dimensional Dynamic Decision Model (5DDM)* (October 2026).
+**Give Claude a working memory that never switches off, a team of sub-agents that debate each other, and a loop that learns from its own successes and mistakes.**
 
-It provides ten cognitive stages (I1–I10), five working pillars (P1–P5), dynamic weighting (Ws), critical review, bounded testing, evidence-aware synthesis, and opt-in experience memory.
+A Claude Code plugin built from the paper *The Five-Dimensional Dynamic Decision Model (5DDM)* by Solaim Benhamou (2026). It turns the paper's ten "institutions" (I1-I10) and five pillars (P1-P5) into skills, agents, hooks and an MCP memory server.
 
-> **Scope:** This is an orchestration framework, not a change to Claude/ChatGPT model weights, autonomous model training, or evidence of consciousness. It cannot intercept every plugin call globally. The host agent must invoke its skill or MCP tools.
+## Install (2 commands)
 
-## Architecture
-
-User task → I1 Perception → I2 Observation → I3 Modeling → I4 Critical Doubt → I5 Analysis → I6 Interpretation → I7 Comprehension → I8 Execution/Testing → I9 Learning → I10 Adaptation → evidence-aware response.
-
-Pillars: P1 Philosophy, P2 Mindset, P3 Affect signal, P4 raw memory, P5 validated experience.
-
-## Quick start
-
-### Claude
-Install `skills/5ddm-orchestrator/SKILL.md` as a Claude Skill. For tool-backed orchestration, run the MCP server in `server/`.
-
-### ChatGPT
-Deploy `server/server_http.py` as a remote MCP server over authenticated HTTPS, then connect it where custom MCP connectors are supported.
-
-### Local MCP server
-```bash
-cd server
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python server.py
+```
+/plugin marketplace add SOLAIMXY/Claude-plugins
+/plugin install 5ddm@solaimxy-plugins
 ```
 
-See `server/README.md` for transport and deployment details.
+Start a new session. If you see `5DDM Cognitive OS is ACTIVE` in the session context, it works.
 
-## Repository layout
-- `skills/`: orchestrator plus ten stage-specific skill instructions.
-- `server/`: MCP tools and local JSON memory implementation.
-- `tests/`: logic tests.
+## What you get
 
-## Memory and safety
-P4 keeps unverified observations separate from P5 validated lessons. Persist lessons only with approval/evidence. Do not store credentials or sensitive personal data. Testing requires host-provided tools/sandbox; the server does not execute arbitrary user code.
+| Part | What it does |
+|---|---|
+| **Always-on memory** | Hooks load memory at session start and remind Claude on every prompt. Stored in `~/.5ddm/memory.json` (override with `DDM_HOME`). Secrets are redacted before saving. |
+| **Two-tier memory** | P4 = raw observations. P5 = validated rules that need evidence. |
+| **Learning loop** | Rules are applied, scored by outcome, promoted (hypothesis, tested, confirmed) or retired. Reflection is prompted every 15 records. |
+| **Council of sub-agents** | `/5ddm:council` runs observer, analyst, skeptic, creator and builder through independent, rebuttal, build and attack rounds. |
+| **Idea forge** | `/5ddm:forge` generates divergent ideas, then converges with cheap experiments. |
+| **Calibration** | Falsifiable predictions with confidence and a Brier score. |
+| **Self-critique gate** | A Stop hook blocks finishing a long task once until it is closed with a lesson or a summary. |
+| **22 skills** | I1-I10, orchestrator, dynamic weighting, five-pillars analysis, axis realignment, FPDA scoring, curiosity engine and more. |
 
-The weighting rules are transparent heuristics, not clinical assessments or validated psychological diagnoses.
+Commands: `/5ddm:council`, `/5ddm:reflect`, `/5ddm:forge`.
+
+## Honest limits
+
+- It is an orchestration layer in prompts, hooks and a memory file. **Model weights never change** and it makes **no claim of consciousness**; it is a functional analogue of the paper's ideas.
+- The paper publishes no empirical validation. The weighting and FPDA scoring are transparent heuristics, a lens for reasoning, never a diagnosis.
+- Requires Claude Code and Python 3 (standard library only). Hooks, MCP, agents and commands do not run in the claude.ai web or mobile apps.
+- Tested: 8 unit tests, `claude plugin validate`, install and hook run. Long-session behaviour of the Stop hook has had little real-world testing, so please report issues.
+
+## Develop
+
+```bash
+git clone https://github.com/SOLAIMXY/Claude-plugins
+cd Claude-plugins/5ddm
+python3 -m unittest tests.test_5ddm
+```
+
+## بالعربية
+
+إضافة لـ Claude Code مبنية على ورقة 5DDM: ذاكرة تعمل دائماً، ومجلس وكلاء فرعيين يتناقشون وينقد بعضهم بعضاً، وحلقة تعلّم تُرقّي القواعد الناجحة وتُسقط الفاشلة، ومحرّك أفكار. التثبيت بالأمرين أعلاه. لا تغيّر أوزان النموذج ولا تدّعي وعياً، وهي أداة تنظيم تفكير تعمل مع Claude Code فقط.
+
+## License
+
+MIT

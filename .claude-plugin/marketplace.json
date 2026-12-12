@@ -1,11 +1,30 @@
 {
   "name": "solaimxy-plugins",
-  "owner": { "name": "SOLAIMXY" },
+  "owner": {
+    "name": "SOLAIMXY"
+  },
+  "description": "Claude Code plugins by SOLAIMXY",
   "plugins": [
     {
       "name": "5ddm",
       "source": "./5ddm",
-      "description": "Five-Dimensional Dynamic Decision Model: 22 skills, 5 sub-agents, 3 commands, always-on memory hooks and an MCP server. Ten institutions I1-I10, council debate, learning engine, idea forge."
+      "description": "Five-Dimensional Dynamic Decision Model: 22 skills, 5 sub-agents, 3 commands, always-on memory hooks and an MCP server. Ten institutions I1-I10, council debate, learning engine, idea forge.",
+      "version": "1.2.0",
+      "author": {
+        "name": "SOLAIMXY"
+      },
+      "license": "MIT",
+      "keywords": [
+        "cognitive",
+        "memory",
+        "sub-agents",
+        "council",
+        "learning",
+        "self-critique",
+        "5ddm",
+        "decision-making"
+      ],
+      "category": "productivity"
     }
   ]
 }
