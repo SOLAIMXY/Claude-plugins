@@ -15,7 +15,7 @@ description: 5DDM I1 (Perception & Attention). First step of the pipeline. Triag
    - *light* – trivial/factual: skip to answer; only I4-lite check.
    - *standard* – normal work: I1→I2→I5→I8→I9 minimum, I4 always.
    - *full* – high-stakes, long, multi-tool, irreversible: all ten + `self-critique-gate`.
-5. Set domain profile via `dynamic-weighting` (technical / philosophical / crisis / general).
+5. Set a qualitative task-domain preset via `dynamic-weighting` (technical / philosophical / crisis / general). This guides Claude's task approach; do not score or infer the user's psychological state.
 
 ## Output (internal, 3–5 lines)
 `Goal | Inputs kept / dropped | Risks | Task weight | Domain profile`

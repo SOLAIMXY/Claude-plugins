@@ -6,18 +6,18 @@ description: Convert a raw memory, failure, incident or painful event (P4) into 
 # Memory → Experience
 
 **P5 = (P4 − E_charge) / C_analysis**
-- P4: raw account (what happened, as vividly as recorded)
-- E_charge: affective/somatic voltage to subtract (blame, shame, fear, outrage, "always/never")
-- C_analysis: depth of causal analysis. Higher analysis → more distilled, actionable wisdom.
+- P4: remembered representations of events, knowledge, and affect; recall is selective and reconstructive.
+- E_charge: a prompt to notice emotional information and its effects, not a quantity to erase.
+- C_analysis: reflective examination of context, causes, alternatives, and consequences.
 
-It is a conceptual operator: use it as a checklist, not as arithmetic.
+This historical formula is a conceptual metaphor, not arithmetic or a validated account of memory. Experience (extended IDP5) can include practical skill, context, feedback, and emotion; it is not simply memory with affect removed.
 
 ## Steps
-1. **Capture P4** – facts as recorded, chronological, no interpretation.
-2. **Measure E_charge** – list charged words/judgements; rate 0–5. Rewrite each as neutral fact (e.g. "I was stupid" → "I skipped the migration dry-run").
-3. **Raise C_analysis (I5→I7)** – ask: what was the trigger, the decision point, the missing information, the structural cause (not only the proximate one)? Rate depth 1–5. Aim ≥3 before concluding.
+1. **Capture the account** – distinguish what was observed, remembered, inferred, and not known; preserve relevant context.
+2. **Notice affect** – note emotions and bodily responses when relevant, without treating them as noise or assuming they invalidate the account.
+3. **Examine causes and meaning (I5→I7)** – ask about context, decision points, missing information, structural causes, and plausible alternatives. Do not claim a cause from temporal sequence alone.
 4. **Test (I8)** – is there a cheap experiment or check that would confirm the cause? Do it or schedule it.
-5. **Distil P5** – write the rule + scope + evidence + how to apply.
+5. **Distil a practical lesson** – write a provisional rule, its scope, evidence, and how to apply; retain uncertainty and emotional/contextual information that matters.
 
 ## Entry format (the `rule` + `evidence` + `status` + `scope` fields of `ddm_p5_add`)
 ```
@@ -28,11 +28,12 @@ It is a conceptual operator: use it as a checklist, not as arithmetic.
 - Rule (P5): When …, do … because …
 - Scope: where it applies / does not
 - Evidence: …
-- E_charge removed: …
+- Affect/context considered: …
 ```
 
 ## Rules
 - Only mark `confirmed` after I8 testing or user confirmation.
+- Do not force painful or complex experiences into a simple lesson or treat affect as something that must be removed.
 - Store lessons about the *work*, not sensitive personal details about the user.
 - Keep entries short; merge duplicates; retire rules that later evidence contradicts.
 

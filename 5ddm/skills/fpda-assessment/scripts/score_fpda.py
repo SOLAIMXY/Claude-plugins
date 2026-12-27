@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score an FPDA response set: 25 pillar ids (1-5) -> W_s vector and state flags."""
+"""Score the legacy, unvalidated FPDA heuristic for 25 hypothetical choices."""
 import json
 import sys
 
@@ -13,14 +13,14 @@ def score(answers):
     alpha, beta = w[0] + w[1], w[2] + w[3]
     flags = []
     if beta >= 0.60:
-        flags.append("beta-dominant profile (paper: chronic survival-axis shift, w3+w4 >= 0.60)")
+        flags.append("legacy beta heuristic threshold met (w3+w4 >= 0.60)")
     if alpha >= 0.60:
-        flags.append("alpha-resilient profile (paper: adaptive rational axis, w1+w2 >= 0.60)")
+        flags.append("legacy alpha heuristic threshold met (w1+w2 >= 0.60)")
     if not flags:
-        flags.append("mixed profile (no 0.60 threshold met)")
+        flags.append("neither legacy threshold met")
     return {"W_s": [round(x, 2) for x in w], "alpha_sum": round(alpha, 2),
             "beta_sum": round(beta, 2), "flags": flags,
-            "note": "Framework lens on hypothetical-scenario choices; not a validated diagnosis."}
+            "note": "Unvalidated legacy five-pillar heuristic for hypothetical choices only; not a person-level or diagnostic assessment and not applicable to the extended six-pillar model."}
 
 
 def main(argv):

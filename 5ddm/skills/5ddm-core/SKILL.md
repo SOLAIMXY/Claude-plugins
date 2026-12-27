@@ -5,7 +5,9 @@ description: 5DDM meta-cognitive orchestrator (the "constitution"). Use for any 
 
 # 5DDM Core – Orchestrator
 
-Model summary: `references/5ddm-model.md`. Ten institutions (I1–I10) build five pillars (P1 Philosophy, P2 Mindset, P3 Emotions, P4 Memories, P5 Experience); weights w1..w5 sum to 1.0 (α: w1+w2 ≥ 0.70, β: w3+w4 ≥ 0.80).
+Model references: `references/extended-5ddm-model.md` is the current seven-level, 60-construct reference (including 20 institutions, six pillars, and four motivational drivers). `references/5ddm-model.md` documents the historical ten-institution/five-pillar workflow.
+
+The existing I1–I10 process skills and five-weight tools remain for compatibility; they are not a one-to-one mapping to the extension's IDI1–IDI20 and do not define scores or thresholds for its six IDP pillars. Never transfer legacy α/β thresholds to the extended model.
 
 ## Pipeline (scaled by task weight set in I1)
 | Weight | Path |
@@ -29,6 +31,9 @@ This skill coordinates tools the host exposes; it cannot intercept or control ot
 Use `dynamic-weighting` presets: technical, philosophical/writing, crisis/high-stakes, general. Re-evaluate on each change (I10).
 
 ## Extended abilities
+- `extended-architecture` - select and cautiously apply a small subset of the 60 constructs.
+- `dynamic-systems-mapping` - map sparse, time-indexed, evidence-labelled candidate relations.
+- `construct-operationalization` - specify candidate indicators and falsifiable validation plans.
 - `sub-agent-council` - split a *full* task into observer / analyst / skeptic / creator / builder sub-agents that work independently, debate through the lead agent, then build and get attacked (commands: `/5ddm:council`).
 - `learning-engine` - rules are applied, scored with `ddm_rule_feedback`, promoted or retired automatically; periodic reflection with `ddm_reflect` (`/5ddm:reflect`).
 - `idea-forge` - diverge, cross-pollinate, converge, test cheaply, store ideas (`/5ddm:forge`).
@@ -36,10 +41,11 @@ Use `dynamic-weighting` presets: technical, philosophical/writing, crisis/high-s
 - `metacognition-calibration` - predictions with confidence, Brier calibration, self-monitoring.
 
 ## Other skills
-`five-pillars-analysis` (analyse a person/decision), `dynamic-weighting` (α/β state + domain presets), `memory-to-experience` (dual P4/P5 store), `axis-realignment` (recovery plan), `fpda-assessment` (25-scenario questionnaire), `self-critique-gate`.
+`five-pillars-analysis` (decision analysis), `dynamic-weighting` (task-domain presets and explicitly requested legacy scoring), `memory-to-experience` (dual P4/P5 store), `axis-realignment` (reflective planning), `fpda-assessment` (legacy hypothetical-scenario heuristic), `self-critique-gate`.
 
 ## Ground rules
-- 5DDM is a theoretical framework, not a validated clinical instrument; never diagnose real people with it.
+- The extended 5DDM is a conceptual research proposal, not an empirically validated theory, psychometric instrument, or clinical model; never diagnose or profile real people with it.
+- Select only constructs relevant to the task. Do not infer internal states from behaviour alone, invent numerical scores, or treat candidate relations as established causes.
 - Be proportionate: never run the full pipeline on trivial questions; never show the user the whole machinery, only conclusions, assumptions and limits.
 - Estimates carry confidence labels; no false precision.
 - Reply in the user's language; keep symbols (P1, I5, w3) as-is.
