@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="5DDM is an open-source Claude Code plugin for structured reasoning, team debate, working memory, and reflection.">
+  <meta name="theme-color" content="#101820">
+  <title>5DDM — A thinking framework for Claude Code</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101820;
+      --panel: #17232d;
+      --text: #edf4f5;
+      --muted: #a7b7bf;
+      --accent: #76e0c2;
+      --line: #2b3a43;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 4%, rgb(58 135 120 / 20%), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
+    .brand { color: var(--text); font-weight: 750; letter-spacing: .04em; text-decoration: none; }
+    nav { display: flex; gap: 22px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: clamp(72px, 12vw, 142px) 0 96px; max-width: 800px; }
+    .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 18px 0; font-size: clamp(2.7rem, 8vw, 5.7rem); line-height: 1.02; letter-spacing: -.055em; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.25rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 11px 17px; color: var(--text); text-decoration: none; font-weight: 650; }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: #0c201c; }
+    .button:hover { transform: translateY(-1px); }
+
+    section { padding: 54px 0; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.035em; }
+    .section-lead { max-width: 650px; color: var(--muted); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: rgb(23 35 45 / 76%); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .pillars { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .pillars span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .84rem; }
+    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .step { padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .step h3 { margin-top: 0; }
+    pre { overflow-x: auto; margin: 14px 0 0; padding: 14px; border-radius: 8px; background: #0c1319; color: var(--accent); font: .9rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .note { color: var(--muted); font-size: .9rem; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 720px) {
+      nav { gap: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .install { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+
+    @media (max-width: 450px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      nav a:first-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="5DDM home">5DDM</a>
+    <nav aria-label="Main navigation">
+      <a href="#approach">Approach</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/SOLAIMXY/Claude-plugins">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="eyebrow">An open-source Claude Code plugin</div>
+      <h1 id="hero-title">Make space for <span>better thinking.</span></h1>
+      <p class="lead">5DDM brings structured observation, competing perspectives, working memory, and reflection into your Claude Code workflow.</p>
+      <div class="actions">
+        <a class="button primary" href="#install">Install the plugin</a>
+        <a class="button" href="https://github.com/SOLAIMXY/Claude-plugins">Explore the source</a>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="eyebrow">The framework</div>
+        <h2>Reason in steps, not in a rush.</h2>
+        <p class="section-lead">The Five-Dimensional Dynamic Decision Model organizes reasoning into ten institutions and five pillars. 5DDM turns those ideas into practical prompts, agents, commands, hooks, and local memory.</p>
+        <div class="pillars" aria-label="Five pillars">
+          <span>Perception</span><span>Observation</span><span>Analysis</span><span>Interpretation</span><span>Comprehension</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="eyebrow">Inside 5DDM</div>
+        <h2>A toolkit for deliberate work.</h2>
+        <p class="section-lead">Bring the right amount of structure to hard tasks, without pretending that a framework replaces evidence or judgment.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>A council of perspectives</h3>
+            <p>Observer, analyst, skeptic, creator, and builder agents can examine a task from different angles and challenge one another.</p>
+          </article>
+          <article class="card">
+            <h3>Working memory</h3>
+            <p>Local P4 observations and evidence-backed P5 rules help carry useful context across Claude Code sessions.</p>
+          </article>
+          <article class="card">
+            <h3>Research and reflection</h3>
+            <p>Research agents can use Claude Code's web tools when available. Reflection commands help review outcomes and improve stored rules.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="eyebrow">Get started</div>
+        <h2>Install in Claude Code.</h2>
+        <p class="section-lead">Add the public marketplace, install 5DDM, then start a new Claude Code session.</p>
+        <div class="install">
+          <article class="step">
+            <h3>1. Add the marketplace</h3>
+            <pre><code>/plugin marketplace add SOLAIMXY/Claude-plugins</code></pre>
+          </article>
+          <article class="step">
+            <h3>2. Install 5DDM</h3>
+            <pre><code>/plugin install 5ddm@solaimxy-plugins</code></pre>
+          </article>
+        </div>
+        <p class="note">Requires Claude Code and Python 3. Hooks, agents, MCP memory, and commands are Claude Code features; this is not a standalone web app and does not run in Claude's web or mobile apps.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">Honest limits</div>
+        <h2>A framework, not a claim.</h2>
+        <p class="section-lead">5DDM does not change model weights or claim consciousness. Its scoring and weighting are heuristics, and the underlying paper has not been empirically validated. Use the framework as a lens for reasoning, not as a diagnosis.</p>
+        <a href="https://github.com/SOLAIMXY/Claude-plugins/blob/main/5ddm/README.md">Read the full documentation on GitHub →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>5DDM · MIT License</span>
+    <span>Built for Claude Code · <a href="https://github.com/SOLAIMXY/Claude-plugins">View on GitHub</a></span>
+  </footer>
+</body>
+</html>
