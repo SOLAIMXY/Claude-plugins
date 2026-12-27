@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,29 @@ class T(unittest.TestCase):
         r = run([os.path.join(ROOT, "scripts", "store.py"), *a], self.env)
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)
+
+    def test_extended_reference_lists_60_unique_constructs(self):
+        path = os.path.join(ROOT, "skills", "5ddm-core", "references", "extended-5ddm-model.md")
+        with open(path, encoding="utf-8") as f:
+            codes = re.findall(r"^\| (ID[A-Z]\d+) \|", f.read(), re.MULTILINE)
+        expected = {
+            f"{prefix}{number}"
+            for prefix, count in {
+                "IDM": 2, "IDV": 5, "IDB": 4, "IDI": 20,
+                "IDP": 6, "IDD": 4, "IDS": 8, "IDR": 11,
+            }.items()
+            for number in range(1, count + 1)
+        }
+        self.assertEqual(len(codes), 60)
+        self.assertEqual(set(codes), expected)
+
+    def test_fpda_output_is_not_diagnostic_or_a_person_profile(self):
+        path = os.path.join(ROOT, "skills", "fpda-assessment", "scripts", "score_fpda.py")
+        result = run([path, *["1"] * 15, *["3"] * 10], self.env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = json.loads(result.stdout)
+        self.assertEqual(out["flags"], ["legacy alpha heuristic threshold met (w1+w2 >= 0.60)"])
+        self.assertIn("not a person-level or diagnostic assessment", out["note"])
 
     def test_p5_requires_evidence_and_scrubs(self):
         r = run([os.path.join(ROOT, "scripts", "store.py"), "add-p5", "rule", "--evidence", ""], self.env)

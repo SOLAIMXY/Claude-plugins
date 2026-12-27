@@ -59,7 +59,7 @@ TOOLS = {
                                 lambda a: store.resolve_prediction(a["id"], a["outcome"])),
     "ddm_calibration": T("Brier score and confidence-vs-accuracy bins from resolved predictions.", {}, [],
                          lambda a: store.calibration()),
-    "ddm_weights": T("Pillar attention weights for a domain (sum to 1.0).",
+    "ddm_weights": T("Legacy five-pillar task-attention preset for a domain (sums to 1.0); not a person measure or an extended-model score.",
                      {"domain": S, "high_risk": {"type": "boolean"}}, [],
                      lambda a: store.weights(a.get("domain", "general"), bool(a.get("high_risk", False)))),
     "ddm_status": T("Memory statistics.", {}, [], lambda a: store.stats()),

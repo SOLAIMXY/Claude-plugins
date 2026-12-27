@@ -1,4 +1,6 @@
-# 5DDM – Reference Summary
+# 5DDM – Historical Reference Summary
+
+> **Compatibility note:** This file preserves the earlier ten-institution/five-pillar summary and its legacy heuristic vocabulary. The December 2026 extension defines a distinct seven-level, 60-construct architecture; use [`extended-5ddm-model.md`](extended-5ddm-model.md) for that model. The older brain-region annotations, weights, formulas, and thresholds are not validated measurements and must not be presented as established mechanisms or transferred to the six extended pillars.
 
 Source: *The Five-Dimensional Dynamic Decision Model (5DDM)*, Solaim Benhamou, Oct 2026.
 

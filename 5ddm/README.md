@@ -1,6 +1,6 @@
-# 5DDM Cognitive OS - Claude plugin (v1.2.0)
+# 5DDM Cognitive OS - Claude plugin (v1.3.0)
 
-From *The Five-Dimensional Dynamic Decision Model (5DDM)*, Solaim Benhamou, 2026: ten institution skills (I1-I10), an orchestrator, a sub-agent council, a learning engine and always-on memory.
+Based on *The Five-Dimensional Dynamic Decision Model (5DDM)* by Solaim Benhamou: a legacy I1-I10 reasoning workflow plus the extended seven-level, 60-construct conceptual reference, an agent council, learning tools and local memory.
 
 Project website: <https://solaimxy.github.io/Claude-plugins/>
 
@@ -14,7 +14,8 @@ claude.ai: upload each `skills/*` folder as a skill (agents, commands, hooks and
 ## What is inside
 | Part | Contents |
 |---|---|
-| 22 skills | `5ddm-core`, `i1`...`i10` institutions, `self-critique-gate`, `dynamic-weighting`, `memory-to-experience`, `five-pillars-analysis`, `axis-realignment`, `fpda-assessment`, **`sub-agent-council`**, **`learning-engine`**, **`idea-forge`**, **`curiosity-engine`**, **`metacognition-calibration`** |
+| 25 skills | `5ddm-core`, `i1`...`i10` legacy workflow, `extended-architecture`, `dynamic-systems-mapping`, `construct-operationalization`, `self-critique-gate`, `dynamic-weighting`, `memory-to-experience`, `five-pillars-analysis`, `axis-realignment`, `fpda-assessment`, **`sub-agent-council`**, **`learning-engine`**, **`idea-forge`**, **`curiosity-engine`**, **`metacognition-calibration`** |
+| Extended model | Seven analytical levels and 60 named constructs: 20 institutions, six decision pillars, four motivational drivers, eight social interactivities, and eleven reflections, plus foundational, existential, and developmental groups. Reference: `skills/5ddm-core/references/extended-5ddm-model.md`. |
 | 5 sub-agents | `ddm-observer`, `ddm-analyst`, `ddm-skeptic`, `ddm-creator`, `ddm-builder` (debate is run by the lead agent: independent round, rebuttal round, build, attack) |
 | Internet research | Council agents can use Claude Code's built-in `WebSearch` and `WebFetch` tools for current information (subject to network access and tool permissions). |
 | 3 commands | `/5ddm:council <task>`, `/5ddm:reflect`, `/5ddm:forge <problem>` |
@@ -28,4 +29,4 @@ CLI fallback: `python3 scripts/store.py <close|add-p4|add-p5|feedback|reflect|id
 Tests: `python3 -m unittest tests.test_5ddm -v` (8 tests). Needs `python3` on PATH.
 
 ## Honest limits
-Model weights never change; learning lives in stored, scored rules and habits. The council costs extra tokens (use for hard tasks). 5DDM is an unvalidated theory and a functional analogue of cognition: no consciousness is claimed, and its output is a lens, not a diagnosis.
+Model weights never change; learning lives in stored, scored rules and habits. The council costs extra tokens (use for hard tasks). The extended 5DDM is a conceptual proposal, not an empirically validated theory, instrument, or clinical model. The legacy weights are heuristics; no consciousness is claimed, and the output is a lens, not a diagnosis.
